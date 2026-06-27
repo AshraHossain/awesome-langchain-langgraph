@@ -18,11 +18,11 @@
   </header>
 
   <section class="guides-container">
-    <div class="guide-card">
-      <div class="guide-card-header">
+    <details class="guide-card">
+      <summary class="guide-card-header">
         <h2>📖 User Guide</h2>
         <p class="guide-card-subtitle">How to use this directory</p>
-      </div>
+      </summary>
       <div class="guide-card-content">
         <div class="guide-section">
           <h3>Getting Started</h3>
@@ -54,13 +54,13 @@ docker compose up -d</code></pre>
           <p><strong>Option B (Direct):</strong> Clone, edit <code>data/resources.json</code>, run <code>python scripts/validate.py</code>, open PR.</p>
         </div>
       </div>
-    </div>
+    </details>
 
-    <div class="guide-card">
-      <div class="guide-card-header">
+    <details class="guide-card">
+      <summary class="guide-card-header">
         <h2>🎯 Visual Guide</h2>
         <p class="guide-card-subtitle">The 4-week journey to production</p>
-      </div>
+      </summary>
       <div class="guide-card-content">
         <div class="guide-section">
           <h3>The Lifecycle Journey</h3>
@@ -87,7 +87,7 @@ docker compose up -d</code></pre>
 curl http://localhost:8080/api/lifecycle/deploy.json | jq '.[].name'</code></pre>
         </div>
       </div>
-    </div>
+    </details>
   </section>
 
   <main id="results" aria-live="polite"></main>
