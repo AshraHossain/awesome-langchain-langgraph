@@ -1,0 +1,51 @@
+{
+  "files": {
+    "code": [
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\.graphify_detect.json",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\data\\schema.json",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\data\\resources.json",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\scripts\\lib.py",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\scripts\\validate.py",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\scripts\\generate_readme.py",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\scripts\\check_links.py",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\scripts\\build_api.py",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\scripts\\build_site.py",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\scripts\\issue_to_resource.py",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\site\\app.js",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\tests\\conftest.py",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\tests\\test_data_integrity.py",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\tests\\test_validate.py",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\tests\\test_generate_readme.py",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\tests\\test_build_api.py",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\tests\\test_issue_to_resource.py"
+    ],
+    "document": [
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\docker-compose.yml",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\CONTRIBUTING.md",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\CLAUDE.md",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\README.md",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\requirements.txt",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\USER_GUIDE.md",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\VISUAL_GUIDE.md",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\site\\index.html",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\site\\test.html",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\.github\\PULL_REQUEST_TEMPLATE.md",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\.github\\dependabot.yml",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\.github\\workflows\\ci.yml",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\.github\\workflows\\pages.yml",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\.github\\workflows\\submit-resource.yml",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\.github\\ISSUE_TEMPLATE\\suggest-resource.yml",
+      "D:\\AI_Models\\projects\\awesome-langchain-langgraph\\.github\\ISSUE_TEMPLATE\\config.yml"
+    ],
+    "paper": [],
+    "image": [],
+    "video": []
+  },
+  "total_files": 33,
+  "total_words": 12869,
+  "needs_graph": false,
+  "warning": "Corpus is ~12,869 words - fits in a single context window. You may not need a graph.",
+  "skipped_sensitive": [],
+  "graphifyignore_patterns": 14,
+  "scan_root": "D:\\AI_Models\\projects\\awesome-langchain-langgraph"
+}

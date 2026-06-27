@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; background: #0d1117; color: #e6edf3; }
+    button { padding: 0.5rem 1rem; margin: 0.5rem; cursor: pointer; background: #21262d; border: 1px solid #30363d; color: #e6edf3; border-radius: 6px; }
+    button:hover { border-color: #1c8c5a; }
+    button.active { background: #1c8c5a; }
+    #log { background: #161b22; padding: 1rem; margin-top: 2rem; border-radius: 6px; font-family: monospace; white-space: pre-wrap; max-height: 300px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <h1>Button Click Test</h1>
+
+  <div id="buttons"></div>
+
+  <div id="log">Waiting for clicks...</div>
+
+  <script>
+    const log = (msg) => {
+      const el = document.getElementById('log');
+      el.textContent += '\n' + new Date().toLocaleTimeString() + ' - ' + msg;
+      el.scrollTop = el.scrollHeight;
+    };
+
+    log('Page loaded, creating buttons...');
+
+    const container = document.getElementById('buttons');
+    const stages = ['build', 'observe', 'evaluate', 'deploy'];
+
+    stages.forEach(stage => {
+      const btn = document.createElement('button');
+      btn.textContent = stage;
+      btn.className = 'chip';
+
+      // Method 1: addEventListener
+      btn.addEventListener('click', (e) => {
+        log(`✅ addEventListener fired for: ${stage}`);
+        e.preventDefault();
+        e.stopPropagation();
+        btn.classList.toggle('active');
+      });
+
+      container.appendChild(btn);
+    });
+
+    log(`✅ Created ${stages.length} buttons with addEventListener`);
+
+    // Test if click event even fires at all
+    document.addEventListener('click', (e) => {
+      if (e.target.tagName === 'BUTTON') {
+        log(`📍 Document click detected on button: ${e.target.textContent}`);
+      }
+    }, true);
+
+    log('Ready to test! Click the buttons above...');
+  </script>
+</body>
+</html>
