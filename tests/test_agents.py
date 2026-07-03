@@ -61,3 +61,49 @@ def test_rank_orders_by_similarity():
     top = semantic_search.rank([1.0, 0.0], vectors, k=2)
     assert [i for i, _ in top] == [0, 2]
     assert top[0][1] >= top[1][1]
+
+
+# ---------------------------------------------------------------- evaluator (LLM-as-judge)
+
+import evaluate
+
+
+def test_flatten_carries_category_and_lifecycle():
+    entries = evaluate.flatten()
+    assert len(entries) >= 40
+    assert all({"name", "category", "lifecycle", "description"} <= set(e) for e in entries)
+
+
+def test_chunks_cover_everything_without_overlap():
+    seq = list(range(23))
+    parts = evaluate.chunks(seq, 10)
+    assert [len(p) for p in parts] == [10, 10, 3]
+    assert [x for p in parts for x in p] == seq
+
+
+def test_build_prompt_includes_every_entry():
+    entries = evaluate.flatten()[:3]
+    prompt = evaluate.build_prompt(entries)
+    for e in entries:
+        assert e["name"] in prompt
+        assert e["description"] in prompt
+
+
+def test_low_scores_flags_below_threshold_only():
+    scores = [
+        {"name": "good", "clarity": 5, "lifecycle_fit": 4, "category_fit": 5, "note": ""},
+        {"name": "vague", "clarity": 2, "lifecycle_fit": 5, "category_fit": 5, "note": "too vague"},
+    ]
+    flagged = evaluate.low_scores(scores)
+    assert [s["name"] for s in flagged] == ["vague"]
+
+
+def test_render_report_has_averages_and_flags():
+    scores = [
+        {"name": "good", "clarity": 5, "lifecycle_fit": 5, "category_fit": 5, "note": ""},
+        {"name": "vague", "clarity": 1, "lifecycle_fit": 5, "category_fit": 5, "note": "filler text"},
+    ]
+    md = evaluate.render_report(scores)
+    assert "| clarity | 3.00 |" in md
+    assert "**vague**" in md
+    assert "filler text" in md

@@ -196,7 +196,13 @@ python agents/semantic_search.py --build     # embed the directory once
 python agents/semantic_search.py "vector database"
 ```
 
-Both are pure projections of `data/resources.json` — same single source of truth as the README, site, and API. Tool logic and ranking math are pure functions, unit-tested without an LLM (`tests/test_agents.py`).
+**⚖️ LLM-as-judge curation audit** — Claude scores every entry 1-5 on description clarity, lifecycle-tag accuracy, and category fit, then writes a report flagging anything below 3 for maintainer review:
+
+```bash
+python agents/evaluate.py        # -> agents/scores.json + agents/EVAL_REPORT.md
+```
+
+All three are pure projections of `data/resources.json` — same single source of truth as the README, site, and API. Tool logic, ranking math, and the judge's prompt/report pipeline are pure functions, unit-tested without an LLM (`tests/test_agents.py`).
 
 ## Submitting a resource, the easy way
 
