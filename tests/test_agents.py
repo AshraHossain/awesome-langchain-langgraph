@@ -107,3 +107,41 @@ def test_render_report_has_averages_and_flags():
     assert "| clarity | 3.00 |" in md
     assert "**vague**" in md
     assert "filler text" in md
+
+
+# ---------------------------------------------------------------- provider selection
+
+import pytest
+
+import llm
+
+
+def _clear_keys(mp):
+    for k in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY", "LLM_MODEL"):
+        mp.delenv(k, raising=False)
+
+
+def test_provider_prefers_anthropic(monkeypatch):
+    _clear_keys(monkeypatch)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "x")
+    monkeypatch.setenv("GEMINI_API_KEY", "y")
+    assert llm.provider() == "anthropic"
+
+
+def test_provider_picks_gemini_from_gemini_key(monkeypatch):
+    _clear_keys(monkeypatch)
+    monkeypatch.setenv("GEMINI_API_KEY", "y")
+    assert llm.provider() == "google"
+    assert llm.model_name("google") == "gemini-2.5-flash"
+
+
+def test_llm_model_override_wins(monkeypatch):
+    _clear_keys(monkeypatch)
+    monkeypatch.setenv("LLM_MODEL", "gemini-2.5-pro")
+    assert llm.model_name("google") == "gemini-2.5-pro"
+
+
+def test_no_key_is_a_clean_exit(monkeypatch):
+    _clear_keys(monkeypatch)
+    with pytest.raises(SystemExit):
+        llm.provider()

@@ -12,6 +12,9 @@ venv/
 site/resources.json
 site/api/
 
+# Secrets — never commit real keys (use .env.example as the template)
+.env
+
 # OS / editor
 .DS_Store
 Thumbs.db
