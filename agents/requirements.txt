@@ -1,0 +1,4 @@
+# Extra deps for the AI layer only — the core site pipeline stays lean.
+langgraph>=0.2
+langchain-anthropic>=0.3
+sentence-transformers>=3.0

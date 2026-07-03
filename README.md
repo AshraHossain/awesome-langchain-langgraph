@@ -177,6 +177,27 @@ you can build on top of it (dashboards, bots, your own filtered views):
 curl -s https://ashrahossain.github.io/awesome-langchain-langgraph/api/lifecycle/deploy.json | jq '.[].name'
 ```
 
+## AI layer: agent & semantic search
+
+The directory is also the data foundation for two AI features in [`agents/`](agents/):
+
+**🤖 Resource-discovery agent** — a LangGraph ReAct agent that takes a plain-English goal, searches the directory with tools, and recommends the right resources for each lifecycle stage:
+
+```bash
+pip install -r agents/requirements.txt
+export ANTHROPIC_API_KEY=...
+python agents/discover.py "I need to evaluate my RAG agent's outputs"
+```
+
+**🔍 Semantic search** — local embeddings (sentence-transformers, no API key) so "vector database" finds Chroma and Weaviate even when the phrase never appears:
+
+```bash
+python agents/semantic_search.py --build     # embed the directory once
+python agents/semantic_search.py "vector database"
+```
+
+Both are pure projections of `data/resources.json` — same single source of truth as the README, site, and API. Tool logic and ranking math are pure functions, unit-tested without an LLM (`tests/test_agents.py`).
+
 ## Submitting a resource, the easy way
 
 Open a **[Suggest a resource issue](../../issues/new?template=suggest-resource.yml)** and fill in the form. Once it's labeled `new-resource`, a bot parses it, validates it against the schema, and opens a PR for a maintainer to review — no fork or local setup required. (You can still open a PR by hand; see below.)
