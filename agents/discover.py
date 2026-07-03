@@ -5,7 +5,8 @@ searches the curated directory, reasons over lifecycle stages, and
 recommends the right resources.
 
 Usage:
-    export ANTHROPIC_API_KEY=...       # setx on Windows
+    # either key works — Gemini has a free tier
+    export ANTHROPIC_API_KEY=...   # or GEMINI_API_KEY=...
     pip install -r agents/requirements.txt
     python agents/discover.py "I need to evaluate my agent's outputs"
 
@@ -92,15 +93,16 @@ def list_categories_impl() -> str:
 def build_agent():
     """Construct the LangGraph ReAct agent (imports deferred so the pure
     functions above stay importable without langchain installed)."""
-    from langchain_anthropic import ChatAnthropic
     from langchain_core.tools import tool
     from langgraph.prebuilt import create_react_agent
+
+    from llm import get_chat_model
 
     search_resources = tool(search_resources_impl)
     filter_by_lifecycle = tool(filter_by_lifecycle_impl)
     list_categories = tool(list_categories_impl)
 
-    llm = ChatAnthropic(model="claude-opus-4-8", max_tokens=2048)
+    llm = get_chat_model()
     return create_react_agent(
         llm,
         [search_resources, filter_by_lifecycle, list_categories],

@@ -185,7 +185,7 @@ The directory is also the data foundation for two AI features in [`agents/`](age
 
 ```bash
 pip install -r agents/requirements.txt
-export ANTHROPIC_API_KEY=...
+export ANTHROPIC_API_KEY=...   # or GEMINI_API_KEY=... (free tier) — provider auto-detected
 python agents/discover.py "I need to evaluate my RAG agent's outputs"
 ```
 

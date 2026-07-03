@@ -11,7 +11,8 @@ Outputs agents/scores.json (raw scores) and agents/EVAL_REPORT.md
 (readable report flagging anything scoring < 3 for maintainer review).
 
 Usage:
-    export ANTHROPIC_API_KEY=...
+    # either key works — Gemini has a free tier
+    export ANTHROPIC_API_KEY=...   # or GEMINI_API_KEY=...
     python agents/evaluate.py
 
 Pure functions (chunking, prompt building, report rendering) are
@@ -30,30 +31,6 @@ SCORES = Path(__file__).resolve().parent / "scores.json"
 REPORT = Path(__file__).resolve().parent / "EVAL_REPORT.md"
 
 CHUNK_SIZE = 10  # resources per API call
-MODEL = "claude-opus-4-8"
-
-SCORE_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "scores": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "name": {"type": "string"},
-                    "clarity": {"type": "integer", "enum": [1, 2, 3, 4, 5]},
-                    "lifecycle_fit": {"type": "integer", "enum": [1, 2, 3, 4, 5]},
-                    "category_fit": {"type": "integer", "enum": [1, 2, 3, 4, 5]},
-                    "note": {"type": "string"},
-                },
-                "required": ["name", "clarity", "lifecycle_fit", "category_fit", "note"],
-                "additionalProperties": False,
-            },
-        }
-    },
-    "required": ["scores"],
-    "additionalProperties": False,
-}
 
 JUDGE_PROMPT = """You are auditing entries in a curated directory of \
 LangChain/LangGraph resources. For each entry below, score 1-5:
@@ -106,7 +83,7 @@ def low_scores(scores: list[dict], threshold: int = 3) -> list[dict]:
     return [s for s in scores if any(s[d] < threshold for d in dims)]
 
 
-def render_report(scores: list[dict]) -> str:
+def render_report(scores: list[dict], model: str = "unknown") -> str:
     dims = ("clarity", "lifecycle_fit", "category_fit")
     avg = {d: sum(s[d] for s in scores) / len(scores) for d in dims}
     flagged = low_scores(scores)
@@ -114,7 +91,7 @@ def render_report(scores: list[dict]) -> str:
         "# Curation Quality Report",
         "",
         f"Generated {date.today().isoformat()} by `agents/evaluate.py` "
-        f"(LLM-as-judge, model `{MODEL}`). {len(scores)} resources scored 1-5.",
+        f"(LLM-as-judge, model `{model}`). {len(scores)} resources scored 1-5.",
         "",
         "| Dimension | Average |",
         "|---|---|",
@@ -136,31 +113,35 @@ def render_report(scores: list[dict]) -> str:
 
 # ---------------------------------------------------------------- LLM calls
 
-def judge(entries: list[dict], client) -> list[dict]:
-    response = client.messages.create(
-        model=MODEL,
-        max_tokens=4096,
-        output_config={"format": {"type": "json_schema", "schema": SCORE_SCHEMA}},
-        messages=[{"role": "user", "content": build_prompt(entries)}],
-    )
-    if response.stop_reason == "refusal":
-        raise RuntimeError("Judge request was refused; retry or reduce chunk size.")
-    text = next(b.text for b in response.content if b.type == "text")
-    return json.loads(text)["scores"]
+def judge(entries: list[dict], structured_llm) -> list[dict]:
+    result = structured_llm.invoke(build_prompt(entries))
+    return [s.model_dump() for s in result.scores]
 
 
 def main() -> int:
-    import anthropic
+    from pydantic import BaseModel, Field
 
-    client = anthropic.Anthropic()
+    from llm import get_chat_model, model_name, provider
+
+    class Score(BaseModel):
+        name: str
+        clarity: int = Field(ge=1, le=5)
+        lifecycle_fit: int = Field(ge=1, le=5)
+        category_fit: int = Field(ge=1, le=5)
+        note: str = ""
+
+    class ScoreBatch(BaseModel):
+        scores: list[Score]
+
+    structured_llm = get_chat_model().with_structured_output(ScoreBatch)
     entries = flatten()
     all_scores: list[dict] = []
     for i, batch in enumerate(chunks(entries), 1):
         print(f"judging chunk {i} ({len(batch)} entries)...")
-        all_scores.extend(judge(batch, client))
+        all_scores.extend(judge(batch, structured_llm))
 
     SCORES.write_text(json.dumps(all_scores, indent=2), encoding="utf-8")
-    REPORT.write_text(render_report(all_scores), encoding="utf-8")
+    REPORT.write_text(render_report(all_scores, model_name(provider())), encoding="utf-8")
     flagged = low_scores(all_scores)
     print(f"Scored {len(all_scores)} resources -> {SCORES.name}, {REPORT.name}")
     print(f"{len(flagged)} flagged for review" if flagged else "Nothing flagged.")
