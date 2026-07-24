@@ -3,4 +3,4 @@
 langchain-anthropic>=0.3       # ANTHROPIC_API_KEY
 langchain-google-genai>=2.0    # GEMINI_API_KEY (free tier)
 langgraph>=0.2
-sentence-transformers>=3.0
+sentence-transformers>=5.6.1
