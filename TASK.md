@@ -6,10 +6,23 @@ Priority task list. See `PLANNING.md` for architecture context.
 
 - [x] **UV-based dependency management** — root `pyproject.toml` (core deps
   mirrored from `requirements.txt`, plus the AI layer as an `ai` extra
-  mirrored from `agents/requirements.txt`) + `uv.lock`. Verified with
-  `uv sync`, `uv run python scripts/validate.py` (11 categories, 51
-  resources), `uv run python scripts/generate_readme.py --check` (README in
-  sync), and `uv run python -m pytest -q` (78 passed).
+  mirrored from `agents/requirements.txt`) + `uv.lock`. Core path fully
+  verified with `uv sync`, `uv run python scripts/validate.py` (11
+  categories, 51 resources), `uv run python scripts/generate_readme.py
+  --check` (README in sync), and `uv run python -m pytest -q` (78 passed).
+- [ ] **`ai` extra's local install not fully verified this session** —
+  `uv sync --extra ai` *resolves* cleanly every time (confirmed repeatedly:
+  the full dependency graph including `torch`/`sentence-transformers` is
+  satisfiable, per `uv.lock`), but three attempts to actually complete the
+  install in this session's environment left `torch` incomplete (missing
+  `torch/version.py`) — most likely a slow/unstable connection for the
+  large `torch` wheel rather than a real dependency conflict (an earlier
+  `langchain_anthropic` `AttributeError` during one attempt was traced to
+  running an import check concurrently against an in-progress install, not
+  a genuine incompatibility — it did not reproduce on a clean sequential
+  run). Re-run `uv sync --extra ai` on a stable connection and confirm with
+  `uv run python -c "import langchain_anthropic, langgraph,
+  sentence_transformers"` before relying on the `ai` extra.
 - [ ] **`docker build` not re-verified this session** — Docker Desktop's
   daemon was down in the environment used for this migration
   (`failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine`).
