@@ -218,6 +218,18 @@ Found a great tool, template, or project that belongs here? **[Read CONTRIBUTING
 
 The README's link sections are **generated** from `data/resources.json` — that's the single source of truth, and it's also what powers the web page. Don't hand-edit the list between the `AUTOGEN` markers; it'll be overwritten.
 
+## Framework
+
+This repo follows the **SuperClaude Framework** structure: see
+[PLANNING.md](PLANNING.md) for an architecture summary (a companion to
+`CLAUDE.md`, not a replacement for it), [TASK.md](TASK.md) for the
+prioritized backlog, and [plugins/README.md](plugins/README.md) for this
+project's actual extension points (it has no plugin registry — the closest
+thing is the optional AI layer in `agents/`). This project remains **CC0 /
+public domain** — see [LICENSE](LICENSE); the Framework structure is
+additive local tooling and doesn't change the licensing or contribution
+flow above.
+
 ## Why this is built the way it is
 
 This isn't just a markdown file — it's a tiny pipeline so the list stays correct as it grows:
@@ -230,6 +242,19 @@ This isn't just a markdown file — it's a tiny pipeline so the list stays corre
 See [Notes.md](Notes.md) *(local only)* for the full rationale, and [LICENSE](LICENSE) (CC0 — public domain) for usage.
 
 ## Running locally
+
+With [UV](https://docs.astral.sh/uv/) (recommended):
+
+```bash
+uv sync                                       # core deps
+uv sync --extra ai                            # + optional AI layer (agents/)
+uv run python scripts/validate.py             # schema + structural checks
+uv run python scripts/generate_readme.py      # rebuild this README's list
+uv run python scripts/build_site.py           # stage data for the web page
+uv run python -m http.server -d site 8080     # browse at http://localhost:8080
+```
+
+Or with pip:
 
 ```bash
 pip install -r requirements.txt

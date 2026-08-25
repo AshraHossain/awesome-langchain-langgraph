@@ -29,6 +29,16 @@ make serve       # serve the web page at http://localhost:8080
 make docker      # build + serve via Docker/nginx
 ```
 
+Or with [UV](https://docs.astral.sh/uv/) (`pyproject.toml` + `uv.lock`,
+kept in sync with `requirements.txt`/`agents/requirements.txt`):
+
+```bash
+uv sync                          # core deps
+uv sync --extra ai               # + optional AI layer (agents/)
+uv run python scripts/validate.py
+uv run python -m pytest -q
+```
+
 ## Layout
 
 - `data/resources.json` — the data (edit this).
@@ -50,3 +60,21 @@ make docker      # build + serve via Docker/nginx
 - `official: true` only for first-party `langchain-ai` projects.
 - `lifecycle`: subset of `build`, `observe`, `evaluate`, `deploy`.
 - Escape all data at the render boundary in `site/app.js` (community input is untrusted).
+
+## Framework conventions
+
+This project follows the SuperClaude Framework structure adopted across the
+portfolio:
+
+- **`PLANNING.md`** is a companion architecture summary — keep it in sync
+  with this file's Layout/commands when either changes.
+- **`TASK.md`** holds the priority-ordered task list; check it before
+  picking up new work.
+- **`plugins/`** documents this project's actual extension points (data
+  entries, the optional `agents/` AI layer, `scripts/build_api.py` slices)
+  — it has no plugin registry; see `plugins/README.md`.
+- **`pyproject.toml` + `uv.lock`** — UV-based dependency management,
+  mirroring `requirements.txt` (core) and `agents/requirements.txt` (the
+  `ai` extra). Keep both paths in sync when dependencies change.
+- This project is **CC0 / public domain** — see `LICENSE`. The Framework
+  structure is additive local tooling and does not change that.

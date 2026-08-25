@@ -29,6 +29,14 @@ Thanks for helping make this the best directory for building AI agents on LangCh
 
 3. **Regenerate and validate:**
 
+   With [UV](https://docs.astral.sh/uv/) (recommended):
+   ```bash
+   uv sync
+   uv run python scripts/validate.py          # must pass
+   uv run python scripts/generate_readme.py   # rewrites the README's list
+   ```
+
+   Or with pip:
    ```bash
    pip install -r requirements.txt
    python scripts/validate.py          # must pass
@@ -40,6 +48,13 @@ Thanks for helping make this the best directory for building AI agents on LangCh
 ## Adding a new category
 
 Add a new object to the `categories` array with a unique `id` (kebab-case), a `group` (`ecosystem` or `community`), a `title`, a `description`, and at least one resource. The web page and README pick it up automatically.
+
+## Framework
+
+This repo follows the SuperClaude Framework structure — see
+[PLANNING.md](PLANNING.md) for architecture and [TASK.md](TASK.md) for the
+prioritized backlog. It does not change anything above: the data-file
+workflow and CC0 licensing are unaffected.
 
 ## Governance / how this stays trustworthy
 
