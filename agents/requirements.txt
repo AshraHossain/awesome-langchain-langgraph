@@ -2,5 +2,5 @@
 # Install ONE provider package (whichever key you have):
 langchain-anthropic>=0.3       # ANTHROPIC_API_KEY
 langchain-google-genai>=2.0    # GEMINI_API_KEY (free tier)
-langgraph>=0.2
+langgraph>=1.2.11
 sentence-transformers>=3.0
