@@ -1,6 +1,6 @@
 # Extra deps for the AI layer only — the core site pipeline stays lean.
 # Install ONE provider package (whichever key you have):
-langchain-anthropic>=0.3       # ANTHROPIC_API_KEY
+langchain-anthropic>=1.5.6       # ANTHROPIC_API_KEY
 langchain-google-genai>=2.0    # GEMINI_API_KEY (free tier)
 langgraph>=0.2
 sentence-transformers>=3.0
